@@ -94,6 +94,20 @@
   .recording{display:block;width:min(320px,72vw);height:auto;aspect-ratio:554/1112;
     border:4px solid var(--ink);border-radius:34px;box-shadow:0 8px 0 var(--ink),0 30px 60px rgba(10,40,80,.35);
     background:var(--sky) url('/dicedrop/shots/play-poster.jpg') center/cover}
+  /* Sound toggle. It sits on the frame's bottom-right corner, half outside,
+     so it reads as a page control rather than one of the game's own buttons. */
+  .video-wrap{position:relative}
+  .sound{position:absolute;right:-14px;bottom:-10px;width:52px;height:52px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;cursor:pointer;
+    background:#fff;color:var(--ink);border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink);
+    transition:transform .08s,box-shadow .08s}
+  .sound:hover{transform:translateY(2px);box-shadow:0 2px 0 var(--ink)}
+  .sound:focus-visible{outline:3px solid #fff;outline-offset:3px}
+  .sound[aria-pressed="true"]{background:var(--d3)}
+  .sound svg{width:24px;height:24px}
+  .sound .on{display:none}
+  .sound[aria-pressed="true"] .on{display:block}
+  .sound[aria-pressed="true"] .off{display:none}
 
   /* sections */
   .section{padding:30px 0}
@@ -208,9 +222,15 @@
       <p class="free">Free to play. Optional one-time upgrades.</p>
     </div>
     <div class="hero-art">
-      <video class="recording" width="554" height="1112" autoplay muted loop playsinline preload="metadata" poster="/dicedrop/shots/play-poster.jpg" aria-label="Dice Drop gameplay preview">
+      <div class="video-wrap">
+      <video class="recording" id="preview" width="554" height="1112" autoplay muted loop playsinline preload="metadata" poster="/dicedrop/shots/play-poster.jpg" aria-label="Dice Drop gameplay preview">
         <source src="/dicedrop/play.mp4" type="video/mp4">
       </video>
+      <button class="sound" type="button" aria-pressed="false" aria-label="Turn sound on" aria-controls="preview">
+        <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor"/><path d="m22 9-6 6M16 9l6 6"/></svg>
+        <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
+      </button>
+      </div>
       <p class="free free-below">Free to play. Optional one-time upgrades.</p>
     </div>
   </section>
@@ -316,5 +336,20 @@
   <span>&copy; 2026 John Manion</span>
   <span><a href="/dicedrop/privacy/">Privacy</a> &nbsp;&middot;&nbsp; <a href="/dicedrop/tos/">Terms</a> &nbsp;&middot;&nbsp; <a href="/contact">Contact</a></span>
 </div></footer>
+<script>
+  // The preview autoplays muted (browsers block autoplay with sound);
+  // this button lets visitors turn the soundtrack on.
+  (function () {
+    var v = document.getElementById('preview');
+    var b = document.querySelector('.sound');
+    if (!v || !b) return;
+    b.addEventListener('click', function () {
+      v.muted = !v.muted;
+      if (!v.muted && v.paused) v.play();
+      b.setAttribute('aria-pressed', String(!v.muted));
+      b.setAttribute('aria-label', v.muted ? 'Turn sound on' : 'Turn sound off');
+    });
+  })();
+</script>
 </body>
 </html>
