@@ -94,17 +94,18 @@
   .recording{display:block;width:min(320px,72vw);height:auto;aspect-ratio:554/1112;
     border:4px solid var(--ink);border-radius:34px;box-shadow:0 8px 0 var(--ink),0 30px 60px rgba(10,40,80,.35);
     background:var(--sky) url('/dicedrop/shots/play-poster.jpg') center/cover}
-  /* Sound toggle. It sits on the frame's bottom-right corner, half outside,
-     so it reads as a page control rather than one of the game's own buttons. */
+  /* Sound toggle. It sits on the frame's top-right corner, half outside, so it
+     is on screen when a phone first loads the page and reads as a page control
+     rather than one of the game's own buttons. */
   .video-wrap{position:relative}
-  .sound{position:absolute;right:-14px;bottom:-10px;width:52px;height:52px;border-radius:50%;
+  .sound{position:absolute;right:-20px;top:-26px;width:46px;height:46px;border-radius:50%;
     display:flex;align-items:center;justify-content:center;cursor:pointer;
-    background:#fff;color:var(--ink);border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink);
+    background:#fff;color:var(--ink);border:3px solid var(--ink);box-shadow:0 3px 0 var(--ink);
     transition:transform .08s,box-shadow .08s}
   .sound:hover{transform:translateY(2px);box-shadow:0 2px 0 var(--ink)}
   .sound:focus-visible{outline:3px solid #fff;outline-offset:3px}
   .sound[aria-pressed="true"]{background:var(--d3)}
-  .sound svg{width:24px;height:24px}
+  .sound svg{width:22px;height:22px}
   .sound .on{display:none}
   .sound[aria-pressed="true"] .on{display:block}
   .sound[aria-pressed="true"] .off{display:none}
@@ -164,7 +165,7 @@
   }
   @media(max-width:860px){
     .shell{padding:0 18px}
-    .hero{grid-template-columns:1fr;gap:26px;padding:12px 0 44px}
+    .hero{grid-template-columns:1fr;gap:42px;padding:12px 0 44px}
     .tagline{margin:10px 0 18px}
     .hero-copy .free{display:none}
     .hero-art{flex-direction:column;align-items:center}
