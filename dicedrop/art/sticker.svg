@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="168 168 704 704" width="704" height="704">
+  <!-- Sticker version of logo.svg, after StickerDie in GameBoard.tsx: an ink
+       plate hanging straight down, an ink outline and ink pips. Lighter than the
+       in-game dice (outline 2% / drop 3.2% of the die) so the colors lead.
+       viewBox cropped from the 1024 artboard to the dice so it fills its box. -->
+  <g transform="translate(442 598) rotate(-4)">
+    <rect x="-250" y="-250" width="500" height="500" rx="90" fill="#191A29"/>
+  </g>
+  <g transform="translate(442 582) rotate(-4)">
+    <rect x="-250" y="-250" width="500" height="500" rx="90" fill="#E5384A"/>
+    <rect x="-245" y="-245" width="490" height="490" rx="85" fill="none" stroke="#191A29" stroke-width="10"/>
+    <circle cx="0" cy="0" r="26" fill="#191A29"/>
+  </g>
+  <g transform="translate(512 528) rotate(0)">
+    <rect x="-250" y="-250" width="500" height="500" rx="90" fill="#191A29"/>
+  </g>
+  <g transform="translate(512 512) rotate(0)">
+    <rect x="-250" y="-250" width="500" height="500" rx="90" fill="#F08A2C"/>
+    <rect x="-245" y="-245" width="490" height="490" rx="85" fill="none" stroke="#191A29" stroke-width="10"/>
+    <circle cx="-110" cy="-110" r="26" fill="#191A29"/>
+    <circle cx="110" cy="110" r="26" fill="#191A29"/>
+  </g>
+  <g transform="translate(582 458) rotate(4)">
+    <rect x="-250" y="-250" width="500" height="500" rx="90" fill="#191A29"/>
+  </g>
+  <g transform="translate(582 442) rotate(4)">
+    <rect x="-250" y="-250" width="500" height="500" rx="90" fill="#F1C84B"/>
+    <rect x="-245" y="-245" width="490" height="490" rx="85" fill="none" stroke="#191A29" stroke-width="10"/>
+    <circle cx="-125" cy="-125" r="26" fill="#191A29"/>
+    <circle cx="0" cy="0" r="26" fill="#191A29"/>
+    <circle cx="125" cy="125" r="26" fill="#191A29"/>
+  </g>
+</svg>
