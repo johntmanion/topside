@@ -86,6 +86,9 @@
     border:2.5px solid var(--ink);border-radius:999px;padding:6px 16px;box-shadow:0 3px 0 var(--ink)}
 
   .hero-art{display:flex;justify-content:center}
+  /* On phones the badge moves under the video so the video starts higher;
+     only one of the two copies is ever displayed. */
+  .free-below{display:none}
   /* The preview is a full-frame recording with its own captions, so it gets
      the game's outlined card treatment instead of a fake phone bezel. */
   .recording{display:block;width:min(320px,72vw);height:auto;aspect-ratio:554/1200;
@@ -147,7 +150,11 @@
   }
   @media(max-width:860px){
     .shell{padding:0 18px}
-    .hero{grid-template-columns:1fr;gap:34px;padding:12px 0 44px}
+    .hero{grid-template-columns:1fr;gap:26px;padding:12px 0 44px}
+    .tagline{margin:10px 0 18px}
+    .hero-copy .free{display:none}
+    .hero-art{flex-direction:column;align-items:center}
+    .free-below{display:inline-block;margin-top:24px}
     .card{padding:32px 24px 36px}
     .steps{grid-template-columns:1fr;gap:18px}
     .split,.split.flip{grid-template-columns:1fr;gap:34px}
@@ -204,6 +211,7 @@
       <video class="recording" width="554" height="1200" autoplay muted loop playsinline preload="metadata" poster="/dicedrop/shots/play-poster.jpg" aria-label="Dice Drop gameplay preview">
         <source src="/dicedrop/play.mp4" type="video/mp4">
       </video>
+      <p class="free free-below">Free to play. Optional one-time upgrades.</p>
     </div>
   </section>
 
