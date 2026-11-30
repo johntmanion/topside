@@ -3,188 +3,92 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#1C1008">
+<meta name="theme-color" content="#1DA5EE">
 <title>Politique de Confidentialité · Topside: Dice Drop</title>
 <meta name="description" content="Politique de confidentialité de Topside: Dice Drop, le jeu de puzzle à faire tomber et fusionner.">
 <link rel="icon" type="image/svg+xml" href="/logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
+  /* Fredoka is self-hosted so headings never fall back. Latin only;
+     Japanese, Korean and Chinese headings use the system font. */
+  @font-face { font-family: 'Fredoka'; font-style: normal; font-weight: 300 700; font-display: swap;
+    src: url('/fonts/fredoka-latin.woff2') format('woff2'); }
+
+  /* Dice Drop look: sky blue sunburst, near-black outlines, die colors. */
   :root {
-    /* Dice Drop game theme (constants/theme.ts -> dicedrop) */
-    --bg:          #1C1008;
-    --crimson:     #D94050;
-    --text:        #FFE4C0;
-    --body:        #EAD4B6;
-    --secondary:   #E5AC78;
-    --muted:       #C88E5C;
-    --card:        #2E1A0C;
-    --card-border: #5A3018;
-    --orange:      #EA862A;
-    --gold:        #DFB945;
+    --sky: #1DA5EE; --ray: #33B2F1; --ink: #191A29; --body: #3A3F52; --muted: #5B6478;
+    --cell: #EDE8F5; --red: #E5384A; --d1: #FF4641; --d2: #FF792A; --d3: #FFBD2D;
   }
 
-  html {
-    background-color: var(--bg);
-    /* Hearth glow low-center + faint crimson spill upper-right over a warm
-       dark gradient, mirrors the in-game Dice Drop atmosphere. */
-    background-image:
-      radial-gradient(120% 70% at 50% 100%, rgba(122,58,32,0.50) 0%, rgba(122,58,32,0) 55%),
-      radial-gradient(80% 45% at 88% 3%, rgba(217,64,80,0.10) 0%, rgba(217,64,80,0) 55%),
-      linear-gradient(#160D06, #1C1008 40%, #28170B);
+  html { background: var(--sky); }
+  body {
+    min-height: 100dvh; display: flex; flex-direction: column;
+    color: var(--ink); font-family: 'Nunito', system-ui, -apple-system, sans-serif; font-weight: 600;
+    -webkit-font-smoothing: antialiased;
+    background:
+      radial-gradient(70% 55% at 50% 0%, rgba(255,255,255,.16), rgba(255,255,255,0) 70%),
+      repeating-conic-gradient(from 0deg at 50% 0%, var(--ray) 0deg 9deg, var(--sky) 9deg 18deg);
     background-attachment: fixed;
   }
 
-  body {
-    min-height: 100dvh;
-    overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
-    color: var(--body);
-    font-family: 'DM Sans', sans-serif;
-    display: flex;
-    flex-direction: column;
-  }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    width: 100%; max-width: 820px; margin: 0 auto; padding: 16px 20px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; }
+  .brand img { width: 44px; height: 44px; display: block; }
+  .brand span { font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 23px; white-space: nowrap;
+    text-shadow: 2px 0 0 var(--ink), -2px 0 0 var(--ink), 0 2px 0 var(--ink), 0 -2px 0 var(--ink),
+      2px 2px 0 var(--ink), -2px 2px 0 var(--ink), 2px -2px 0 var(--ink), -2px -2px 0 var(--ink), 0 4px 0 var(--ink); }
+  .home { flex: none; background: #fff; color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 700;
+    border: 2.5px solid var(--ink); border-radius: 12px; padding: 6px 14px; box-shadow: 0 3px 0 var(--ink);
+    transition: transform .08s, box-shadow .08s; }
+  .home:hover { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
 
-  .stripe {
-    width: 100%;
-    height: 5px;
-    background: linear-gradient(90deg, var(--crimson) 0%, var(--orange) 50%, var(--gold) 100%);
-    flex-shrink: 0;
-  }
+  main { flex: 1; width: calc(100% - 32px); max-width: 780px; margin: 6px auto 34px;
+    background: #fff; border: 3px solid var(--ink); border-radius: 26px; box-shadow: 0 6px 0 var(--ink);
+    padding: 36px 42px 44px; }
 
-  header {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 20px 24px 0;
-    max-width: 680px;
-    margin: 0 auto;
-    width: 100%;
-  }
+  h1 { font-family: 'Fredoka', system-ui, sans-serif; font-weight: 700; font-size: clamp(34px, 6vw, 48px);
+    line-height: 1.05; color: var(--ink); margin-bottom: 8px; hyphens: auto; overflow-wrap: break-word; }
+  .updated { font-size: 14px; color: var(--muted); margin-bottom: 18px; }
+  .divider { width: 66px; height: 8px; border-radius: 4px; border: 2px solid var(--ink); margin-bottom: 30px;
+    background: linear-gradient(90deg, var(--d1) 0 33.3%, var(--d2) 33.3% 66.6%, var(--d3) 66.6%); }
 
-  header a {
-    font-family: 'Cormorant Garamond', serif;
-    font-weight: 600;
-    font-size: 28px;
-    color: var(--text);
-    text-decoration: none;
-    letter-spacing: -0.5px;
-  }
-
-  header a:hover { opacity: 0.75; }
-
-  .divider-line {
-    width: 1px;
-    height: 22px;
-    background: var(--muted);
-    opacity: 0.3;
-  }
-
-  header span {
-    font-size: 14px;
-    color: var(--muted);
-    letter-spacing: 0.05em;
-  }
-
-  main {
-    flex: 1;
-    max-width: 680px;
-    margin: 0 auto;
-    width: 100%;
-    padding: 32px 24px 48px;
-  }
-
-  h1 {
-    font-family: 'Cormorant Garamond', serif;
-    font-weight: 600;
-    font-size: clamp(36px, 8vw, 52px);
-    color: var(--crimson);
-    line-height: 1.1;
-    margin-bottom: 8px;
-    text-shadow: 0 2px 30px rgba(217,64,80,0.30);
-  }
-
-  .updated {
-    font-size: 13px;
-    color: var(--muted);
-    margin-bottom: 36px;
-  }
-
-  .divider {
-    width: 40px;
-    height: 2px;
-    border-radius: 1px;
-    background: linear-gradient(90deg, var(--crimson), var(--gold));
-    margin-bottom: 36px;
-  }
-
-  h2 {
-    font-family: 'DM Sans', sans-serif;
-    font-size: 13px;
-    font-weight: 500;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--secondary);
-    margin-top: 36px;
-    margin-bottom: 10px;
-  }
-
+  h2 { font-family: 'Fredoka', system-ui, sans-serif; font-weight: 600; font-size: 21px; line-height: 1.25;
+    color: var(--ink); margin: 32px 0 8px; }
   h2:first-of-type { margin-top: 0; }
 
-  p {
-    font-size: 15px;
-    line-height: 1.75;
-    color: var(--body);
-    margin-bottom: 14px;
-  }
-
+  p, ul li { font-size: 16px; line-height: 1.75; color: var(--body); }
+  p { margin-bottom: 14px; }
   p:last-child { margin-bottom: 0; }
+  ul { margin: 0 0 14px; padding-left: 22px; }
+  ul li { margin-bottom: 4px; }
+  strong { color: var(--ink); font-weight: 800; }
+  a { color: var(--red); text-decoration: underline; text-underline-offset: 2px; }
 
-  ul {
-    margin: 0 0 14px 0;
-    padding-left: 20px;
+  footer { padding: 0 20px calc(28px + env(safe-area-inset-bottom, 0px)); text-align: center; }
+  .footer-links { font-size: 13px; font-weight: 700; color: #fff; text-shadow: 0 1px 0 rgba(25,26,41,.35); }
+  .footer-links a { color: #fff; }
+
+  @media (max-width: 600px) {
+    header { padding: 12px 16px; }
+    .brand img { width: 40px; height: 40px; }
+    .brand span { font-size: 20px; }
+    main { padding: 26px 20px 32px; border-radius: 22px; }
+    h2 { font-size: 19px; }
+    p, ul li { font-size: 15.5px; }
   }
 
-  ul li {
-    font-size: 15px;
-    line-height: 1.75;
-    color: var(--body);
-    margin-bottom: 4px;
-  }
-
-  strong { color: var(--text); font-weight: 600; }
-
-  a {
-    color: var(--crimson);
-    text-decoration: underline;
-    text-underline-offset: 2px;
-  }
-
-  footer {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
-    padding: 0 24px calc(18px + env(safe-area-inset-bottom, 0px));
-    flex-shrink: 0;
-  }
-
-  .footer-links {
-    font-size: 11px;
-    color: var(--muted);
-  }
-
-  .footer-links a { color: var(--muted); }
-
-  .langbar { display:flex; flex-wrap:wrap; gap:4px 12px; font-size:12px; margin-bottom:22px; }
-  .langbar a { color:var(--muted); text-decoration:none; }
-  .langbar a:hover { color:var(--crimson); text-decoration:underline; }
-  .langbar .active { color:var(--text); font-weight:500; }
-  .canonical { font-size:12.5px; line-height:1.5; color:var(--secondary); background:rgba(90,48,24,0.28); border:1px solid var(--card-border); border-radius:8px; padding:11px 13px; margin-bottom:30px; }
-  .canonical a { color:var(--crimson); }
+  .langbar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 24px; }
+  .langbar a, .langbar .active { font-size: 13px; font-weight: 700; text-decoration: none; color: var(--ink); background: #fff; border: 2px solid var(--ink); border-radius: 999px; padding: 3px 11px; }
+  .langbar a:hover { background: var(--cell); }
+  .langbar .active { background: var(--d3); }
+  .canonical { font-size: 14px; line-height: 1.55; color: var(--ink); background: #FFF4D6; border: 2.5px solid var(--ink); border-radius: 14px; padding: 12px 14px; margin-bottom: 28px; }
+  .canonical a { color: var(--red); }
 </style>
 <link rel="alternate" hreflang="en" href="https://topsidegames.com/dicedrop/privacy/">
 <link rel="alternate" hreflang="es" href="https://topsidegames.com/dicedrop/privacy/es/">
@@ -202,9 +106,8 @@
 <div class="stripe"></div>
 
 <header>
-  <a href="/">Topside</a>
-  <div class="divider-line"></div>
-  <a href="../" style="font-size:14px;color:var(--muted);letter-spacing:0.05em;text-decoration:none;">Dice Drop</a>
+  <a class="brand" href="/dicedrop/"><img src="/dicedrop/art/sticker.svg" alt="" width="704" height="704"><span>Dice Drop</span></a>
+  <a class="home" href="/">Topside Games</a>
 </header>
 
 <main>
@@ -271,7 +174,7 @@
 </main>
 
 <footer>
-  <p class="footer-links">&copy; 2026 John Manion &nbsp;&middot;&nbsp; <a href="../">Dice Drop</a> &nbsp;&middot;&nbsp; <a href="/contact">Contact</a> &nbsp;&middot;&nbsp; <a href="https://topsidegames.com">Topside Games</a></p>
+  <p class="footer-links">&copy; 2026 John Manion &nbsp;&middot;&nbsp; <a href="/dicedrop/">Dice Drop</a> &nbsp;&middot;&nbsp; <a href="/contact">Contact</a> &nbsp;&middot;&nbsp; <a href="https://topsidegames.com">Topside Games</a></p>
 </footer>
 
 </body>

@@ -37,8 +37,8 @@ const CANONICAL = {
 const CONTACT_WORD = { en:'Contact', es:'Contacto', fr:'Contact', de:'Kontakt', pt:'Contato', it:'Contatti', ja:'お問い合わせ', ko:'문의', zh:'联系' };
 
 const TITLE = {
-  privacy: { en:'Privacy Policy — Topside: Dice Drop', es:'Política de Privacidad — Topside: Dice Drop', fr:'Politique de Confidentialité — Topside: Dice Drop', de:'Datenschutzerklärung — Topside: Dice Drop', pt:'Política de Privacidade — Topside: Dice Drop', it:'Informativa sulla Privacy — Topside: Dice Drop', ja:'プライバシーポリシー — Topside: Dice Drop', ko:'개인정보 처리방침 — Topside: Dice Drop', zh:'隐私政策 — Topside: Dice Drop' },
-  tos: { en:'Terms of Service — Topside: Dice Drop', es:'Términos del Servicio — Topside: Dice Drop', fr:'Conditions d’Utilisation — Topside: Dice Drop', de:'Nutzungsbedingungen — Topside: Dice Drop', pt:'Termos de Serviço — Topside: Dice Drop', it:'Termini di Servizio — Topside: Dice Drop', ja:'利用規約 — Topside: Dice Drop', ko:'서비스 이용약관 — Topside: Dice Drop', zh:'服务条款 — Topside: Dice Drop' },
+  privacy: { en:'Privacy Policy · Topside: Dice Drop', es:'Política de Privacidad · Topside: Dice Drop', fr:'Politique de Confidentialité · Topside: Dice Drop', de:'Datenschutzerklärung · Topside: Dice Drop', pt:'Política de Privacidade · Topside: Dice Drop', it:'Informativa sulla Privacy · Topside: Dice Drop', ja:'プライバシーポリシー · Topside: Dice Drop', ko:'개인정보 처리방침 · Topside: Dice Drop', zh:'隐私政策 · Topside: Dice Drop' },
+  tos: { en:'Terms of Service · Topside: Dice Drop', es:'Términos del Servicio · Topside: Dice Drop', fr:'Conditions d’Utilisation · Topside: Dice Drop', de:'Nutzungsbedingungen · Topside: Dice Drop', pt:'Termos de Serviço · Topside: Dice Drop', it:'Termini di Servizio · Topside: Dice Drop', ja:'利用規約 · Topside: Dice Drop', ko:'서비스 이용약관 · Topside: Dice Drop', zh:'服务条款 · Topside: Dice Drop' },
 };
 const DESC = {
   privacy: { en:'Privacy policy for Topside: Dice Drop, the drop and merge puzzle game.', es:'Política de privacidad de Topside: Dice Drop, el juego de puzles de soltar y combinar.', fr:'Politique de confidentialité de Topside: Dice Drop, le jeu de puzzle à faire tomber et fusionner.', de:'Datenschutzerklärung für Topside: Dice Drop, das Fall- und Kombinier-Puzzlespiel.', pt:'Política de privacidade do Topside: Dice Drop, o jogo de puzzle de soltar e combinar.', it:'Informativa sulla privacy di Topside: Dice Drop, il gioco di puzzle in cui far cadere e combinare.', ja:'落として合体させるパズルゲーム「Topside: Dice Drop」のプライバシーポリシー。', ko:'떨어뜨려 합치는 퍼즐 게임 Topside: Dice Drop의 개인정보 처리방침입니다.', zh:'合并消除益智游戏 Topside: Dice Drop 的隐私政策。' },
@@ -58,12 +58,12 @@ const UPDATED = {
 const BODY = require('./legal-body.js');
 
 const EXTRA_CSS = `
-  .langbar { display:flex; flex-wrap:wrap; gap:4px 12px; font-size:12px; margin-bottom:22px; }
-  .langbar a { color:var(--muted); text-decoration:none; }
-  .langbar a:hover { color:var(--crimson); text-decoration:underline; }
-  .langbar .active { color:var(--text); font-weight:500; }
-  .canonical { font-size:12.5px; line-height:1.5; color:var(--secondary); background:rgba(90,48,24,0.28); border:1px solid var(--card-border); border-radius:8px; padding:11px 13px; margin-bottom:30px; }
-  .canonical a { color:var(--crimson); }
+  .langbar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 24px; }
+  .langbar a, .langbar .active { font-size: 13px; font-weight: 700; text-decoration: none; color: var(--ink); background: #fff; border: 2px solid var(--ink); border-radius: 999px; padding: 3px 11px; }
+  .langbar a:hover { background: var(--cell); }
+  .langbar .active { background: var(--d3); }
+  .canonical { font-size: 14px; line-height: 1.55; color: var(--ink); background: #FFF4D6; border: 2.5px solid var(--ink); border-radius: 14px; padding: 12px 14px; margin-bottom: 28px; }
+  .canonical a { color: var(--red); }
 `;
 
 // Strip any previously-injected switcher, CSS, and hreflang so the generator
